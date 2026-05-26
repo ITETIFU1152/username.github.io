@@ -1,0 +1,114 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <script src="/static/js/site-storage.js"></script>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>平平无奇小破风扇</title>
+    <script>
+      (function () {
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        const setting = localStorage.getItem('vueuse-color-scheme') || 'auto'
+        if (setting === 'dark' || (prefersDark && setting !== 'light'))
+          document.documentElement.classList.toggle('dark', true)
+      })()
+    </script>
+    <script type="module" src="/assets/index.2924b406.js"></script>
+    <link rel="modulepreload" href="/assets/vendor.00585e65.js">
+    <link rel="stylesheet" href="/assets/index.d3957373.css">
+    <style>
+      /* Hide the attribution section (Electric Fan / YunYouJun) */
+      #vue-about-me .copyright { display: none !important; }
+      /* Show only Telegram & Twitter (others hidden) */
+      #vue-about-me a.link-item:not([href*="twitter"]):not([href*="x.com"]):not([href*="t.me"]):not([href*="telegram"]) { display: none !important; }
+      /* Disable hover tooltips above icons */
+      #vue-about-me .tooltip .tooltip-text { display: none !important; }
+      /* Keep previously hidden social icons hidden even if href changes */
+      #vue-about-me a.link-item.force-hidden { display: none !important; }
+    </style>
+    <link rel="manifest" href="/manifest.webmanifest">
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      // Override the heading text after SPA renders
+      (function () {
+        function setHeading() {
+          var el = document.querySelector('h3.pt-8.text-4xl');
+          if (!el) return false;
+          if (el.firstChild && el.firstChild.nodeType === Node.TEXT_NODE) {
+            el.firstChild.nodeValue = '平平无奇小破风扇 ';
+          } else {
+            el.insertBefore(document.createTextNode('平平无奇小破风扇 '), el.firstChild || null);
+          }
+          var small = el.querySelector('small.text-sm');
+          if (small) small.textContent = '据说吹过这个风扇的人都能成为WEB3世界的天才';
+          // Set the sponsor button link to dyorswap
+          var sponsorBtn = document.querySelector('.fan-btn');
+          if (sponsorBtn) {
+            var sponsorLink = sponsorBtn.closest('a');
+            if (sponsorLink) {
+              sponsorLink.setAttribute('href', 'https://dyorswap.org/home/?chainId=196');
+              sponsorLink.setAttribute('target', '_blank');
+              sponsorLink.setAttribute('rel', 'noopener noreferrer');
+            }
+          }
+          // Bind all social links to x.com/electricfan_icu
+          var url = 'https://x.com/electricfan_icu';
+          document.querySelectorAll('#vue-about-me a.link-item').forEach(function(a){
+            var wasHidden = window.getComputedStyle(a).display === 'none';
+            a.setAttribute('href', url);
+            a.setAttribute('target', '_blank');
+            a.setAttribute('rel', 'noopener noreferrer');
+            if (a.hasAttribute('title')) a.setAttribute('title', '');
+            if (wasHidden) a.classList.add('force-hidden');
+          });
+          return true;
+        }
+        if (!setHeading()) {
+          var app = document.getElementById('app');
+          if (!app) return;
+          var obs = new MutationObserver(function () {
+            if (setHeading()) obs.disconnect();
+          });
+          obs.observe(app, { childList: true, subtree: true });
+        }
+        
+        // Also continuously check and update sponsor link
+        setInterval(function() {
+          // Find all links that might be the sponsor link
+          var allLinks = document.querySelectorAll('a[href*="sponsors.yunyoujun.cn"], a[href*="yunyoujun.cn/sponsors"]');
+          allLinks.forEach(function(link) {
+            // Force update the link
+            link.setAttribute('href', 'https://dyorswap.org/home/?chainId=196');
+            link.setAttribute('target', '_blank');
+            link.setAttribute('rel', 'noopener noreferrer');
+            
+            // Override all possible event handlers
+            link.onclick = function(e) {
+              e.preventDefault();
+              e.stopPropagation();
+              window.open('https://dyorswap.org/home/?chainId=196', '_blank', 'noopener,noreferrer');
+              return false;
+            };
+            
+            // Also override any addEventListener that might be added later
+            var originalAddEventListener = link.addEventListener;
+            link.addEventListener = function(type, listener, options) {
+              if (type === 'click') {
+                // Don't add the original click listener
+                return;
+              }
+              return originalAddEventListener.call(this, type, listener, options);
+            };
+          });
+        }, 200);
+      })();
+    </script>
+    
+  <script defer src="/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015.js" data-cf-beacon='{"version":"2024.11.0","token":"9b4cc9f89e3641cc9f3e6889e7f31c8e","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}'></script>
+</body>
+</html>
